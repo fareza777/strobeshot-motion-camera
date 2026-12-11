@@ -1,0 +1,33 @@
+appId: com.f7developer.strobeshot
+name: StrobeShot capture and save
+tags:
+  - capture
+  - android
+---
+- launchApp:
+    clearState: true
+    permissions:
+      camera: allow
+- extendedWaitUntil:
+    visible: "Freeze motion in layers"
+    timeout: 30000
+- tapOn: "Skip"
+- extendedWaitUntil:
+    visible: "Start motion capture"
+    timeout: 12000
+- extendedWaitUntil:
+    visible: "Tap the aperture to begin"
+    timeout: 25000
+- tapOn: "Start motion capture"
+- extendedWaitUntil:
+    visible: "Sequence complete"
+    timeout: 45000
+- scrollUntilVisible:
+    element: "Save PNG"
+    direction: DOWN
+    timeout: 10000
+    visibilityPercentage: 60
+- tapOn: "Save PNG"
+- extendedWaitUntil:
+    visible: "Saved"
+    timeout: 25000

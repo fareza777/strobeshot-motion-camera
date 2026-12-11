@@ -1,0 +1,33 @@
+appId: com.f7developer.strobeshot
+name: StrobeShot smoke navigation
+tags:
+  - smoke
+  - android
+---
+- launchApp:
+    clearState: true
+    permissions:
+      camera: allow
+- extendedWaitUntil:
+    visible: "Freeze motion in layers"
+    timeout: 30000
+- tapOn: "Skip"
+- extendedWaitUntil:
+    visible: "Start motion capture"
+    timeout: 12000
+- tapOn: "Library"
+- assertVisible: "Motion Library"
+- assertVisible: "No motion sequences yet"
+- tapOn: "Back"
+- tapOn: "Rewards"
+- assertVisible: "Deterministic rewards.*"
+- tapOn: "Back"
+- tapOn: "Settings"
+- assertVisible: "Appearance, feedback, purchases, and privacy"
+- scrollUntilVisible:
+    element: "About F7 Developer"
+    direction: DOWN
+    timeout: 10000
+    visibilityPercentage: 25
+- tapOn: "About F7 Developer"
+- assertVisible: "Stroboscopic Motion Camera"
